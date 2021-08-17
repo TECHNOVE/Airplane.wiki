@@ -2,64 +2,55 @@ Welcome to the Airplane wiki!
 
 ## Configuration Guide
 
-```toml
+```yml
 # Airplane Configuration
 # Read https://blog.airplane.gg/ to find out more about Airplane
 # Join our Discord to receive support & optimization help: https://discord.gg/3gtc45q
-[info]
-  version = "1.0"
-
-# Optimizes how entities act when
+info:
+  version: '1.0'
+# Optimizes projectile settings
+projectile:
+  # Controls how many chunks are allowed
+  # to be sync loaded by projectiles in a tick.
+  max-loads-per-tick: 10
+  # Controls how many chunks a projectile
+  # can load in its lifetime before it gets
+  # automatically removed.
+  max-loads-per-projectile: 10
+# Optimizes entity brains when
 # they're far away from the player
-[activation-range]
+dab:
+  enabled: true
+  # This value determines how far away an entity has to be
+  # from the player to start being effected by DEAR.
+  start-distance: 12
   # This value defines how often in ticks, the furthest entity
   # will get their pathfinders and behaviors ticked. 20 = 1s
-  max-tick-freq = 20
+  max-tick-freq: 20
   # This value defines how much distance modifies an entity's
   # tick frequency. freq = (distanceToPlayer^2) / (2^value)
   # If you want further away entities to tick less often, use 7.
   # If you want further away entities to tick more often, try 9.
-  activation-dist-mod = 8
-  # This value determines how far away an entity has to be
-  # from the player to start being effected by DEAR.
-  start-distance = 12
-
-# A list of entities to use the dynamic activation range
-# to modify how often their behaviors are ticked
-[behavior-activation]
-  villager = true
-  piglin = true
-  hoglin = true
-
+  activation-dist-mod: 8
+  # A list of entities to ignore for activation
+  blacklisted-entities: []
 # Configures Flare, the built-in profiler
-[flare]
+flare:
   # Sets the server to use for profiles.
-  url = "https://flare.airplane.gg"
-
+  url: https://flare.airplane.gg
 # Options for connecting to Airplane's online utilities
-[web-services]
-  token = ""
+web-services:
+  token: ''
 
-# Configures settings for generic entities
-[entities]
-  despawn-check-freq = 8
-
-# Settings for things that don't belong elsewhere
-[misc]
-  disable-method-profiler = true
 ```
 
-### `activation-range` / `behavior-activation`
+### `dab`
 
-For DEAR, we have a full configuration guide here: https://blog.airplane.gg/dear-configuration/
+For DAB, we have a full configuration guide here: https://blog.airplane.gg/dear-configuration/
 
 ### `flare` / `web-services`
 
 To get started with Flare, we have a guide here: https://blog.airplane.gg/flare-tutorial/
-
-### `entities`
-
-- `despawn-check-freq`: an integer in ticks of how frequently to check an entity for despawn. This does not make entities despawn any faster or slower, it just reduces how often the server has to check if an entity is ready to despawn. No tweaking of this value is normally needed.
 
 ### `misc`
 
